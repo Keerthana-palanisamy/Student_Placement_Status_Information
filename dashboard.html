@@ -1,0 +1,319 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard - Student Placement AI
+{% endblock %}
+
+
+{% block content %}
+
+
+<div class="page-header">
+
+    <div>
+
+        <h2>
+            Student Placement Dashboard
+        </h2>
+
+        <p>
+            Monitor student placement status and ML predictions.
+        </p>
+
+    </div>
+
+
+    <a href="{{ url_for('add_student') }}"
+       class="btn btn-primary">
+
+        + Add Student
+
+    </a>
+
+</div>
+
+
+<!-- ================= CARDS ================= -->
+
+<div class="row g-4 mb-4">
+
+
+    <div class="col-md-3">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                👨‍🎓
+            </div>
+
+            <h6>
+                Total Students
+            </h6>
+
+            <h2>
+                {{ total_students }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                ✅
+            </div>
+
+            <h6>
+                Placed Students
+            </h6>
+
+            <h2>
+                {{ placed_students }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                ⏳
+            </div>
+
+            <h6>
+                Not Placed
+            </h6>
+
+            <h2>
+                {{ not_placed_students }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                🤖
+            </div>
+
+            <h6>
+                High Probability
+            </h6>
+
+            <h2>
+                {{ high_probability }}
+            </h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= QUICK ACTIONS ================= -->
+
+<div class="row g-4">
+
+
+    <div class="col-md-4">
+
+        <div class="dashboard-box">
+
+            <h5>
+                Student Management
+            </h5>
+
+            <p>
+                Add, edit, view and delete student records.
+            </p>
+
+            <a href="{{ url_for('students') }}"
+               class="btn btn-outline-primary">
+
+                View Students
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="dashboard-box">
+
+            <h5>
+                ML Prediction
+            </h5>
+
+            <p>
+                Predict the student's placement probability using ML.
+            </p>
+
+            <a href="{{ url_for('prediction') }}"
+               class="btn btn-outline-primary">
+
+                Predict
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="dashboard-box">
+
+            <h5>
+                Analytics
+            </h5>
+
+            <p>
+                View placement statistics and student analysis.
+            </p>
+
+            <a href="{{ url_for('analytics') }}"
+               class="btn btn-outline-primary">
+
+                View Analytics
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<!-- ================= RECENT STUDENTS ================= -->
+
+<div class="table-card mt-4">
+
+
+    <div class="d-flex justify-content-between mb-3">
+
+        <h5>
+            Recent Students
+        </h5>
+
+
+        <a href="{{ url_for('students') }}">
+            View All
+        </a>
+
+    </div>
+
+
+    <div class="table-responsive">
+
+        <table class="table table-hover">
+
+            <thead>
+
+                <tr>
+
+                    <th>Name</th>
+
+                    <th>Register No</th>
+
+                    <th>CGPA</th>
+
+                    <th>Placement</th>
+
+                    <th>ML Probability</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for student in recent_students %}
+
+                <tr>
+
+                    <td>
+                        {{ student.name }}
+                    </td>
+
+                    <td>
+                        {{ student.register_no }}
+                    </td>
+
+                    <td>
+                        {{ student.cgpa }}
+                    </td>
+
+                    <td>
+
+                        {% if student.placement_status == "Placed" %}
+
+                            <span class="badge bg-success">
+                                Placed
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-warning text-dark">
+                                {{ student.placement_status }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <strong>
+                            {{ student.prediction }}%
+                        </strong>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="5"
+                        class="text-center">
+
+                        No student records available.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

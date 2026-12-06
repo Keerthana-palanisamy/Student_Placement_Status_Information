@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block title %}
+Analytics - Placement AI
+{% endblock %}
+
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h2>
+            Placement Analytics
+        </h2>
+
+        <p>
+            Student placement statistics
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="row g-4">
+
+
+    <div class="col-md-3">
+
+        <div class="analytics-card">
+
+            <i class="bi bi-people-fill"></i>
+
+            <span>Total Students</span>
+
+            <h3>
+                {{ total }}
+            </h3>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="analytics-card success-card">
+
+            <i class="bi bi-check-circle-fill"></i>
+
+            <span>Placed</span>
+
+            <h3>
+                {{ placed }}
+            </h3>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="analytics-card danger-card">
+
+            <i class="bi bi-x-circle-fill"></i>
+
+            <span>Not Placed</span>
+
+            <h3>
+                {{ not_placed }}
+            </h3>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="analytics-card warning-card">
+
+            <i class="bi bi-robot"></i>
+
+            <span>Predictions</span>
+
+            <h3>
+                {{ predicted }}
+            </h3>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="content-card mt-4">
+
+    <div class="card-title">
+
+        <h5>
+            Placement Distribution
+        </h5>
+
+    </div>
+
+
+    {% if total > 0 %}
+
+        {% set placed_percentage =
+            (placed / total * 100) | round(1) %}
+
+        {% set not_placed_percentage =
+            (not_placed / total * 100) | round(1) %}
+
+
+        <div class="analytics-progress">
+
+            <div class="d-flex justify-content-between">
+
+                <span>
+                    Placed Students
+                </span>
+
+                <strong>
+                    {{ placed_percentage }}%
+                </strong>
+
+            </div>
+
+
+            <div class="progress mb-4">
+
+                <div class="progress-bar bg-success"
+                     style="width: {{ placed_percentage }}%;">
+
+                </div>
+
+            </div>
+
+
+            <div class="d-flex justify-content-between">
+
+                <span>
+                    Not Placed Students
+                </span>
+
+                <strong>
+                    {{ not_placed_percentage }}%
+                </strong>
+
+            </div>
+
+
+            <div class="progress">
+
+                <div class="progress-bar bg-danger"
+                     style="width: {{ not_placed_percentage }}%;">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <div class="text-center py-5">
+
+            <i class="bi bi-bar-chart empty-icon"></i>
+
+            <h5 class="mt-3">
+                No data available
+            </h5>
+
+            <p class="text-muted">
+                Add students to view analytics.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

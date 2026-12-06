@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+ML Prediction - Student Placement AI
+{% endblock %}
+
+
+{% block content %}
+
+
+<div class="page-header">
+
+    <div>
+
+        <h2>
+            Student Placement Prediction
+        </h2>
+
+        <p>
+            Enter student academic details to calculate placement probability.
+        </p>
+
+    </div>
+
+</div>
+
+
+<form method="POST"
+      action="{{ url_for('prediction') }}">
+
+
+<div class="form-card">
+
+
+    <h5>
+        ML Input Features
+    </h5>
+
+
+    <div class="row g-3">
+
+
+        <div class="col-md-6">
+
+            <label>
+                CGPA
+            </label>
+
+            <input type="number"
+                   name="cgpa"
+                   class="form-control"
+                   min="0"
+                   max="10"
+                   step="0.01"
+                   required>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+            <label>
+                10th Percentage
+            </label>
+
+            <input type="number"
+                   name="tenth_percentage"
+                   class="form-control"
+                   min="0"
+                   max="100"
+                   step="0.01"
+                   required>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+            <label>
+                12th Percentage
+            </label>
+
+            <input type="number"
+                   name="twelfth_percentage"
+                   class="form-control"
+                   min="0"
+                   max="100"
+                   step="0.01"
+                   required>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+            <label>
+                Arrears
+            </label>
+
+            <input type="number"
+                   name="arrears"
+                   class="form-control"
+                   min="0"
+                   value="0"
+                   required>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+            <label>
+                Number of Projects
+            </label>
+
+            <input type="number"
+                   name="projects"
+                   class="form-control"
+                   min="0"
+                   value="0"
+                   required>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+            <label>
+                Aptitude Score
+            </label>
+
+            <input type="number"
+                   name="aptitude_score"
+                   class="form-control"
+                   min="0"
+                   max="100"
+                   step="0.01"
+                   required>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+            <label>
+                Resume Score
+            </label>
+
+            <input type="number"
+                   name="resume_score"
+                   class="form-control"
+                   min="0"
+                   max="100"
+                   step="0.01"
+                   required>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="text-center mt-4">
+
+        <button type="submit"
+                class="btn btn-primary btn-lg">
+
+            🤖 Predict Placement
+
+        </button>
+
+    </div>
+
+
+</div>
+
+</form>
+
+
+{% if probability is not none %}
+
+
+<div class="prediction-result">
+
+
+    <h4>
+        ML Prediction Result
+    </h4>
+
+
+    <h1>
+        {{ probability }}%
+    </h1>
+
+
+    <h5>
+        {{ result }}
+    </h5>
+
+
+    <div class="progress mt-3">
+
+        <div class="progress-bar"
+             role="progressbar"
+             style="width: {{ probability }}%">
+
+            {{ probability }}%
+
+        </div>
+
+    </div>
+
+
+    <p class="mt-3">
+
+        The prediction is generated using the trained
+        Logistic Regression model.
+
+    </p>
+
+
+</div>
+
+
+{% endif %}
+
+
+{% endblock %}

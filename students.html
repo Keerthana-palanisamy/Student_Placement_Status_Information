@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Students - Student Placement AI
+{% endblock %}
+
+
+{% block content %}
+
+
+<div class="page-header">
+
+    <div>
+
+        <h2>
+            Student Records
+        </h2>
+
+        <p>
+            Manage student placement information.
+        </p>
+
+    </div>
+
+
+    <a href="{{ url_for('add_student') }}"
+       class="btn btn-primary">
+
+        + Add Student
+
+    </a>
+
+</div>
+
+
+<div class="table-card">
+
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+
+                    <th>Name</th>
+
+                    <th>Register No</th>
+
+                    <th>Department</th>
+
+                    <th>CGPA</th>
+
+                    <th>Placement</th>
+
+                    <th>ML Probability</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+
+            {% for student in students %}
+
+
+                <tr>
+
+                    <td>
+                        {{ loop.index }}
+                    </td>
+
+
+                    <td>
+
+                        <strong>
+                            {{ student.name }}
+                        </strong>
+
+                    </td>
+
+
+                    <td>
+                        {{ student.register_no }}
+                    </td>
+
+
+                    <td>
+                        {{ student.department }}
+                    </td>
+
+
+                    <td>
+                        {{ student.cgpa }}
+                    </td>
+
+
+                    <td>
+
+                        {% if student.placement_status == "Placed" %}
+
+                            <span class="badge bg-success">
+                                Placed
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-warning text-dark">
+                                {{ student.placement_status }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if student.prediction >= 70 %}
+
+                            <span class="badge bg-success">
+
+                                {{ student.prediction }}%
+
+                            </span>
+
+                        {% elif student.prediction >= 40 %}
+
+                            <span class="badge bg-warning text-dark">
+
+                                {{ student.prediction }}%
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-danger">
+
+                                {{ student.prediction }}%
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        <a href="{{ url_for(
+                            'edit_student',
+                            student_id=student.id
+                        ) }}"
+                           class="btn btn-sm btn-outline-primary">
+
+                            Edit
+
+                        </a>
+
+
+                        <form method="POST"
+                              action="{{ url_for(
+                                  'delete_student',
+                                  student_id=student.id
+                              ) }}"
+                              class="d-inline"
+                              onsubmit="return confirmDelete();">
+
+
+                            <button type="submit"
+                                    class="btn btn-sm btn-outline-danger">
+
+                                Delete
+
+                            </button>
+
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+
+            {% else %}
+
+
+                <tr>
+
+                    <td colspan="8"
+                        class="text-center py-5">
+
+                        No student records found.
+
+                    </td>
+
+                </tr>
+
+
+            {% endfor %}
+
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

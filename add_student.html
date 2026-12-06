@@ -1,0 +1,556 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Add Student - Student Placement AI
+{% endblock %}
+
+
+{% block content %}
+
+
+<div class="page-header">
+
+    <div>
+
+        <h2>
+            Add Student
+        </h2>
+
+        <p>
+            Enter real-time student placement information.
+        </p>
+
+    </div>
+
+</div>
+
+
+<form method="POST"
+      action="{{ url_for('add_student') }}">
+
+
+<div class="form-card">
+
+
+    <h5>
+        Personal Information
+    </h5>
+
+
+    <div class="row g-3">
+
+
+        <div class="col-md-6">
+
+            <label>
+                Student Name
+            </label>
+
+            <input type="text"
+                   name="name"
+                   class="form-control"
+                   required>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+            <label>
+                Register Number
+            </label>
+
+            <input type="text"
+                   name="register_no"
+                   class="form-control"
+                   required>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+            <label>
+                Email
+            </label>
+
+            <input type="email"
+                   name="email"
+                   class="form-control">
+
+        </div>
+
+
+        <div class="col-md-6">
+
+            <label>
+                Phone
+            </label>
+
+            <input type="text"
+                   name="phone"
+                   class="form-control">
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <label>
+                Department
+            </label>
+
+            <input type="text"
+                   name="department"
+                   class="form-control"
+                   value="MSc Computer Science">
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <label>
+                Gender
+            </label>
+
+            <select name="gender"
+                    class="form-select">
+
+                <option value="">
+                    Select
+                </option>
+
+                <option value="Female">
+                    Female
+                </option>
+
+                <option value="Male">
+                    Male
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <label>
+                Age
+            </label>
+
+            <input type="number"
+                   name="age"
+                   class="form-control"
+                   min="15"
+                   max="60">
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<div class="form-card">
+
+
+    <h5>
+        Academic Information
+    </h5>
+
+
+    <div class="row g-3">
+
+
+        <div class="col-md-4">
+
+            <label>
+                CGPA
+            </label>
+
+            <input type="number"
+                   name="cgpa"
+                   class="form-control"
+                   min="0"
+                   max="10"
+                   step="0.01"
+                   required>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <label>
+                10th Percentage
+            </label>
+
+            <input type="number"
+                   name="tenth_percentage"
+                   class="form-control"
+                   min="0"
+                   max="100"
+                   step="0.01">
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <label>
+                12th Percentage
+            </label>
+
+            <input type="number"
+                   name="twelfth_percentage"
+                   class="form-control"
+                   min="0"
+                   max="100"
+                   step="0.01">
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <label>
+                Arrears
+            </label>
+
+            <input type="number"
+                   name="arrears"
+                   class="form-control"
+                   min="0"
+                   value="0">
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <label>
+                Projects
+            </label>
+
+            <input type="number"
+                   name="projects"
+                   class="form-control"
+                   min="0"
+                   value="0">
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <label>
+                Aptitude Score
+            </label>
+
+            <input type="number"
+                   name="aptitude_score"
+                   class="form-control"
+                   min="0"
+                   max="100"
+                   step="0.01">
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <label>
+                Resume Score
+            </label>
+
+            <input type="number"
+                   name="resume_score"
+                   class="form-control"
+                   min="0"
+                   max="100"
+                   step="0.01">
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<div class="form-card">
+
+
+    <h5>
+        Skills & Experience
+    </h5>
+
+
+    <div class="row g-3">
+
+
+        <div class="col-md-6">
+
+            <label>
+                Programming Skill
+            </label>
+
+            <select name="programming_skill"
+                    class="form-select">
+
+                <option value="Beginner">
+                    Beginner
+                </option>
+
+                <option value="Intermediate">
+                    Intermediate
+                </option>
+
+                <option value="Advanced">
+                    Advanced
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+            <label>
+                Communication Skill
+            </label>
+
+            <select name="communication_skill"
+                    class="form-select">
+
+                <option value="Poor">
+                    Poor
+                </option>
+
+                <option value="Average">
+                    Average
+                </option>
+
+                <option value="Good">
+                    Good
+                </option>
+
+                <option value="Excellent">
+                    Excellent
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+            <label>
+                Internship
+            </label>
+
+            <select name="internship"
+                    class="form-select">
+
+                <option value="No">
+                    No
+                </option>
+
+                <option value="Yes">
+                    Yes
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+            <label>
+                Certification
+            </label>
+
+            <select name="certification"
+                    class="form-select">
+
+                <option value="No">
+                    No
+                </option>
+
+                <option value="Yes">
+                    Yes
+                </option>
+
+            </select>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<div class="form-card">
+
+
+    <h5>
+        Placement Information
+    </h5>
+
+
+    <div class="row g-3">
+
+
+        <div class="col-md-4">
+
+            <label>
+                Placement Status
+            </label>
+
+            <select name="placement_status"
+                    class="form-select">
+
+                <option value="Not Placed">
+                    Not Placed
+                </option>
+
+                <option value="Placed">
+                    Placed
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <label>
+                Applied Company
+            </label>
+
+            <input type="text"
+                   name="applied_company"
+                   class="form-control">
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <label>
+                Interview Status
+            </label>
+
+            <select name="interview_status"
+                    class="form-select">
+
+                <option value="Not Attended">
+                    Not Attended
+                </option>
+
+                <option value="Scheduled">
+                    Scheduled
+                </option>
+
+                <option value="Attended">
+                    Attended
+                </option>
+
+                <option value="Selected">
+                    Selected
+                </option>
+
+                <option value="Rejected">
+                    Rejected
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <label>
+                Offer Package (LPA)
+            </label>
+
+            <input type="number"
+                   name="offer_package"
+                   class="form-control"
+                   min="0"
+                   step="0.1">
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <label>
+                Joining Status
+            </label>
+
+            <select name="joining_status"
+                    class="form-select">
+
+                <option value="Not Applicable">
+                    Not Applicable
+                </option>
+
+                <option value="Pending">
+                    Pending
+                </option>
+
+                <option value="Joined">
+                    Joined
+                </option>
+
+            </select>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<div class="form-card text-center">
+
+
+    <button type="submit"
+            class="btn btn-primary btn-lg">
+
+        💾 Save Student
+
+    </button>
+
+
+    <a href="{{ url_for('students') }}"
+       class="btn btn-secondary btn-lg">
+
+        Cancel
+
+    </a>
+
+
+</div>
+
+
+</form>
+
+
+{% endblock %}
